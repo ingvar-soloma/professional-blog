@@ -19,7 +19,7 @@
 ## Selected Architecture Blueprints
 - **SEOProfy — Production MCP Portal Chat & Structured UI** (MCP, TypeScript, Python, Structured UI, LLM Pipelines): Production LLM assistant integrated via Model Context Protocol (MCP) to query and manage SEO portal account data and render rich structured UI components rather than plain-text walls.
 - **Recruter Agent — Multi-Agent Screening & Eval Pipeline** (@google/adk, Node.js ESM, Qdrant, PostgreSQL, RabbitMQ, OpenTelemetry, Docker): Autonomous multi-agent candidate evaluation system combining Qdrant Hybrid Search, deterministic rubric scoring, PostgreSQL persistence, and OpenTelemetry tracing.
-- **np42.dev — Decoupled AI Neuro-Profiling Architecture** (PHP 8+ / Laravel, Python FastAPI, FastMCP, PostgreSQL, Docker): Multi-service platform isolating transactional domain logic (auth, billing, user state) in PHP/Laravel from Python FastAPI AI pipelines and FastMCP tool servers.
+- **np42.dev — Decoupled AI Neuro-Profiling Architecture** (Laravel 13 (PHP 8.5), Python 3.12 / FastAPI, PostgreSQL 17, Redis / Horizon / Reverb, Arize Phoenix (OTel), NumPy / SciPy, Docker (ARM64)): Hybrid platform decoupling deterministic domain logic, ACID credit ledger, Horizon/Reverb async pipelines, and Closed-Loop Calibration in Laravel 13 from Python 3.12 / FastAPI LLM inference, Gemini FinOps guardrails, and NumPy/SciPy GRM IRT + CAT.
 - **GDG AI Hackathon — Deterministic LLM Evaluation Engine** (TypeScript, Google Antigravity, MCP, Gemini, Claude): 2nd-place agentic orchestration workflow built on Google Antigravity and MCP, paired with a deterministic TypeScript evaluation engine (evaluation.engine.ts) to score accuracy and enforce output guardrails.
 
 ## Experience
