@@ -1,0 +1,41 @@
+# Ihor Solomianyi
+
+> Solutions Architect | Technical Consulting & AI Integration (Bulgaria (Remote / B2B))
+
+## Canonical Endpoints
+- Web Resume: https://ingvarsoloma.dev/cv
+- Canonical JSON Resume: https://ingvarsoloma.dev/cv.json
+- Writing Index: https://ingvarsoloma.dev/writing
+
+## Summary
+- Solutions Architect and Senior AI Engineer with 6+ years of commercial experience in backend systems, technical discovery, and enterprise architecture. Proven track record leading scoping sessions with CTOs and stakeholders, translating business constraints into defensible architectures, effort estimates, and migration plans.
+- Pragmatic AI architect specializing in production LLM pipelines, Model Context Protocol (MCP) integrations, and deterministic evaluation—delivering measurable ROI while mitigating hallucination, latency, and security risks across Python/FastAPI, Go, PHP/Laravel, PostgreSQL, Qdrant, and Docker.
+
+## Core Competencies
+- **Architecture & Consulting:** Technical Presales, Discovery & Scoping Sessions, Technical Proposals & Estimation, System Design & Trade-off Analysis, Migration Planning, C-level / Stakeholder Communication
+- **AI Systems, RAG & Evaluation:** AI Feasibility & Risk Assessment, MCP / FastMCP Tool Calling, Structured Outputs & Guardrails, RAG & Hybrid Search (Qdrant), Agentic Orchestration (@google/adk, Antigravity), LLM-as-a-Judge, Ragas & OpenTelemetry
+- **Backend & Data Infrastructure:** Python (FastAPI), Go, PHP 8+ (Laravel), PostgreSQL, RabbitMQ, REST / gRPC / OAuth, Docker
+
+## Selected Architecture Blueprints
+- **SEOProfy — Production MCP Portal Chat & Structured UI** (MCP, TypeScript, Python, Structured UI, LLM Pipelines): Production LLM assistant integrated via Model Context Protocol (MCP) to query and manage SEO portal account data and render rich structured UI components rather than plain-text walls.
+- **Recruter Agent — Multi-Agent Screening & Eval Pipeline** (@google/adk, Node.js ESM, Qdrant, PostgreSQL, RabbitMQ, OpenTelemetry, Docker): Autonomous multi-agent candidate evaluation system combining Qdrant Hybrid Search, deterministic rubric scoring, PostgreSQL persistence, and OpenTelemetry tracing.
+- **np42.dev — Decoupled AI Neuro-Profiling Architecture** (PHP 8+ / Laravel, Python FastAPI, FastMCP, PostgreSQL, Docker): Multi-service platform isolating transactional domain logic (auth, billing, user state) in PHP/Laravel from Python FastAPI AI pipelines and FastMCP tool servers.
+- **GDG AI Hackathon — Deterministic LLM Evaluation Engine** (TypeScript, Google Antigravity, MCP, Gemini, Claude): 2nd-place agentic orchestration workflow built on Google Antigravity and MCP, paired with a deterministic TypeScript evaluation engine (evaluation.engine.ts) to score accuracy and enforce output guardrails.
+
+## Experience
+- **Ingvarsoloma.dev (Contract)** — Senior Software Architect / Independent Contractor (Mar 2026 – Present, Remote)
+- **Ingvarsoloma.dev** — Senior Backend & AI Solution Architect (Aug 2025 – Dec 2025, Remote · Iceland)
+- **Confidential (EdTech & Logistics)** — Independent Contractor / Solutions Architect (Apr 2024 – Aug 2025, Remote)
+- **Newgen Ukraine** — Senior Full-Stack Engineer / Architectural Consultant (Feb 2023 – Mar 2024, Remote)
+- **Aniart** — Full-Stack Developer (Lead on HR-Tech module) (Nov 2021 – Dec 2022, Kyiv, Ukraine · Hybrid)
+- **TCM Group Ukraine** — Software Engineer (Communication & InfoSec Focus) (Feb 2019 – Oct 2021, Kyiv, Ukraine)
+
+## Writing & Architecture Notes
+- [Optimizing Antigravity: Fixing Quota Drain & High CPU via Indexing Control](https://ingvarsoloma.dev/writing/antigravity-quota-fix-indexing-optimization) (2026-03-18): How disabling automatic background indexing and excluding heavy build directories in settings.json eliminated background quota drain and high CPU load.
+- [I lost a contract because I started using AI before it was mainstream.](https://ingvarsoloma.dev/writing/i-lost-a-contract-because-i-started-using-ai-before-it-was-mainstream) (2026-03-10): Why narrow specialization and performative busyness lose to AI-augmented multidisciplinary product architecture.
+- [Manifesto: Finding 42](https://ingvarsoloma.dev/writing/manifesto-finding-42) (2026-03-01): Architecting systems is not just about code; it is about the deterministic search for truth in a probabilistic universe.
+
+## Contact
+- Email: ingvar.soloma@gmail.com
+- LinkedIn: https://linkedin.com/in/ingvar-soloma
+- GitHub: https://github.com/ingvar-soloma

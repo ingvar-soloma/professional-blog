@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "2.0",
+  "updatedAt": "2026-12-01T00:26:00Z",
+  "header": {
+    "name": "Ihor Solomianyi",
+    "title": "Solutions Architect | Technical Consulting & AI Integration",
+    "location": "Bulgaria (Remote / B2B)",
+    "availability": "Available for B2B & Advisory · EET",
+    "email": "ingvar.soloma@gmail.com",
+    "linkedin": "linkedin.com/in/ingvar-soloma",
+    "github": "github.com/ingvar-soloma",
+    "blog": "ingvarsoloma.dev",
+    "favicon": "/favicon.svg",
+    "badges": [
+      { "text": "B2B Contract", "color": "indigo" },
+      { "text": "Remote", "color": "emerald" },
+      { "text": "6+ Years Exp.", "color": "blue" },
+      { "text": "English (Tech & Client Fluent)", "color": "indigo" }
+    ]
+  },
+  "summary": [
+    "Solutions Architect and Senior AI Engineer with 6+ years of commercial experience in backend systems, technical discovery, and enterprise architecture. Proven track record leading scoping sessions with CTOs and stakeholders, translating business constraints into defensible architectures, effort estimates, and migration plans.",
+    "Pragmatic AI architect specializing in production LLM pipelines, Model Context Protocol (MCP) integrations, and deterministic evaluation—delivering measurable ROI while mitigating hallucination, latency, and security risks across Python/FastAPI, Go, PHP/Laravel, PostgreSQL, Qdrant, and Docker."
+  ],
+  "roleLenses": {
+    "architect_presales": {
+      "id": "architect_presales",
+      "label": "Solutions Architect & Presales",
+      "shortLabel": "SA & Presales Lens",
+      "headline": "Solutions Architect — Technical Consulting, Presales & Practical AI",
+      "summary": [
+        "Solutions Architect and Senior AI Engineer with 6+ years of commercial experience leading discovery workshops, technical presales, and end-to-end systems delivery across European B2B clients. Translates ambiguous requirements into clear solution blueprints, effort estimates, and scalable architectures.",
+        "Pragmatic AI advisor focused on feasibility and unit economics—identifying where MCP tool routing, multi-step LLM pipelines, and RAG deliver measurable ROI versus where deterministic backends are superior (Python/FastAPI, Go, PHP/Laravel, PostgreSQL, Qdrant, Docker)."
+      ],
+      "featuredSkillCategories": [
+        "Architecture & Consulting",
+        "Backend & Data Infrastructure",
+        "AI Systems, RAG & Evaluation"
+      ],
+      "highlightedBlueprintIds": ["seoprofy-mcp", "np42", "recruter-agent", "gdg-eval"]
+    },
+    "ai_platform_fde": {
+      "id": "ai_platform_fde",
+      "label": "AI Platform & FDE",
+      "shortLabel": "AI Platform & FDE Lens",
+      "headline": "AI Platform Architect & Forward Deployed Engineer — MCP, RAG & Evals",
+      "summary": [
+        "Forward Deployed & Practical AI Architect shipping production MCP servers, multi-step LLM pipelines, and multi-agent orchestration (@google/adk, FastMCP). Grounds LLM workflows in strict schema contracts, structured outputs, Qdrant hybrid search, and automated evaluation.",
+        "Backed by 6+ years of production backend engineering (Python/FastAPI, Go, PHP/Laravel, PostgreSQL, RabbitMQ, Docker), bridging rapid customer PoCs to hardened, auditable production services."
+      ],
+      "featuredSkillCategories": [
+        "AI Systems, RAG & Evaluation",
+        "Backend & Data Infrastructure",
+        "Architecture & Consulting"
+      ],
+      "highlightedBlueprintIds": ["seoprofy-mcp", "recruter-agent", "gdg-eval", "np42"]
+    }
+  },
+  "skills": {
+    "Architecture & Consulting": [
+      "Technical Presales",
+      "Discovery & Scoping Sessions",
+      "Technical Proposals & Estimation",
+      "System Design & Trade-off Analysis",
+      "Migration Planning",
+      "C-level / Stakeholder Communication"
+    ],
+    "AI Systems, RAG & Evaluation": [
+      "AI Feasibility & Risk Assessment",
+      "MCP / FastMCP Tool Calling",
+      "Structured Outputs & Guardrails",
+      "RAG & Hybrid Search (Qdrant)",
+      "Agentic Orchestration (@google/adk, Antigravity)",
+      "LLM-as-a-Judge, Ragas & OpenTelemetry"
+    ],
+    "Backend & Data Infrastructure": [
+      "Python (FastAPI)",
+      "Go",
+      "PHP 8+ (Laravel)",
+      "PostgreSQL",
+      "RabbitMQ",
+      "REST / gRPC / OAuth",
+      "Docker"
+    ]
+  },
+  "experience": [
+    {
+      "id": "independent-ai-rd",
+      "role": "Senior Software Architect / Independent Contractor",
+      "company": "Ingvarsoloma.dev (Contract)",
+      "location": "Remote",
+      "date": "Mar 2026 – Present",
+      "domainTags": ["AI ARCHITECTURE", "RAG / MCP", "B2B CONSULTING"],
+      "achievements": [
+        {
+          "bold": "B2B Architecture & AI Consulting:",
+          "text": "Designing scalable LLM pipelines, RAG systems, and high-load Laravel/Python architectures for international B2B clients.",
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        },
+        {
+          "bold": "np42.dev, Recruter Agent & R&D:",
+          "text": "Architected np42.dev (Laravel + FastAPI + FastMCP), Recruter Agent (@google/adk, Qdrant), 2nd place at GDG AI Hackathon, and Nx Meetup talk.",
+          "isProof": true,
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        }
+      ]
+    },
+    {
+      "id": "ingvarsoloma-iceland",
+      "role": "Senior Backend & AI Solution Architect",
+      "company": "Ingvarsoloma.dev",
+      "location": "Remote · Iceland",
+      "date": "Aug 2025 – Dec 2025",
+      "domainTags": ["LLM PIPELINES", "MCP", "AI ENABLEMENT"],
+      "achievements": [
+        {
+          "bold": "LLM Pipeline & Content Intelligence:",
+          "text": "Designed an automated multi-step LLM pipeline for high-scale data analysis, distributed processing, and relevancy scoring models.",
+          "isProof": true,
+          "lenses": ["ai_platform_fde", "architect_presales"]
+        },
+        {
+          "bold": "Backend Decoupling & AI Mentorship:",
+          "text": "Decoupled API service boundaries for predictable LLM tool integration and led internal Prompt Engineering workshops.",
+          "isProof": true,
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        }
+      ]
+    },
+    {
+      "id": "confidential-edtech-logistics",
+      "role": "Independent Contractor / Solutions Architect",
+      "company": "Confidential (EdTech & Logistics)",
+      "location": "Remote",
+      "date": "Apr 2024 – Aug 2025",
+      "domainTags": ["LARAVEL", "OAUTH / API", "DATA PIPELINES"],
+      "achievements": [
+        {
+          "bold": "EdTech Adaptive Learning Backend:",
+          "text": "Engineered a scalable Spaced Repetition System (SRS) backend in Laravel with real-time difficulty adjustment and automated delivery.",
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        },
+        {
+          "bold": "Event Telemetry & OAuth Unification:",
+          "text": "Built resilient data ingestion pipelines (99.9% uptime, Telegram/Slack alerts) and unified OAuth connectors (-30% integration time).",
+          "highlight": "99.9%",
+          "isProof": true,
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        }
+      ]
+    },
+    {
+      "id": "newgen-ukraine",
+      "role": "Senior Full-Stack Engineer / Architectural Consultant",
+      "company": "Newgen Ukraine",
+      "location": "Remote",
+      "date": "Feb 2023 – Mar 2024",
+      "domainTags": ["FINTECH", "BINANCE API", "TDD / SOLID"],
+      "achievements": [
+        {
+          "bold": "FinTech Binance API & US Tax Compliance:",
+          "text": "Engineered secure Binance API integrations to automate complex trading history processing and US tax compliance reporting.",
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        },
+        {
+          "bold": "Engineering Standards & Consulting:",
+          "text": "Decreased new bug reports by 75% via TDD and SOLID code reviews, and designed modular REST API architectures for high-load CRMs.",
+          "highlight": "75%",
+          "isProof": true,
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        }
+      ]
+    },
+    {
+      "id": "aniart",
+      "role": "Full-Stack Developer (Lead on HR-Tech module)",
+      "company": "Aniart",
+      "location": "Kyiv, Ukraine · Hybrid",
+      "date": "Nov 2021 – Dec 2022",
+      "domainTags": ["HR-TECH", "CRM INTEGRATION", "LARAVEL 8"],
+      "achievements": [
+        {
+          "bold": "360° HR Evaluation Automation:",
+          "text": "Architected and owned a 360-degree performance evaluation module integrated into the core corporate CRM, replacing Excel workflows.",
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        },
+        {
+          "bold": "Legacy Migration to Laravel 8:",
+          "text": "Led the migration of legacy PHP systems to Laravel 8, establishing maintainable architecture and predictable sprint planning.",
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        }
+      ]
+    },
+    {
+      "id": "tcm-group",
+      "role": "Software Engineer (Communication & InfoSec Focus)",
+      "company": "TCM Group Ukraine",
+      "location": "Kyiv, Ukraine",
+      "date": "Feb 2019 – Oct 2021",
+      "domainTags": ["INFOSEC", "AUTOMATION", "VOIP / CRM"],
+      "achievements": [
+        {
+          "bold": "Communication Matrix & VoIP Integration:",
+          "text": "Built custom Email/SMS/Voice engine (<1 week rollout vs 1 month) and one-click CRM-to-VoIP anomaly ticketing.",
+          "isProof": true,
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        },
+        {
+          "bold": "InfoSec & Auditing:",
+          "text": "Championed internal security protocols in a regulated legal environment, running social engineering audits and injection mitigations.",
+          "lenses": ["architect_presales", "ai_platform_fde"]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "seoprofy-mcp",
+      "title": "SEOProfy MCP Chat",
+      "domainLabel": "MCP · PORTAL · GEN-UI",
+      "desc": "Production LLM chat via MCP interacting with the SEO portal to query/manage account data and render structured UI components.",
+      "tags": ["MCP", "Structured UI", "LLM Pipeline", "PHP/Python"],
+      "blueprintId": "seoprofy-mcp"
+    },
+    {
+      "id": "recruter-agent",
+      "title": "Recruter Agent",
+      "domainLabel": "@GOOGLE/ADK · QDRANT",
+      "desc": "Multi-agent candidate evaluation system combining Qdrant Hybrid Search, PostgreSQL, RabbitMQ/Docker, and LLM-as-a-Judge scoring.",
+      "tags": ["@google/adk", "Qdrant Hybrid Search", "LLM-as-a-Judge", "PostgreSQL", "OpenTelemetry"],
+      "blueprintId": "recruter-agent"
+    },
+    {
+      "id": "np42",
+      "title": "np42.dev Platform",
+      "domainLabel": "LARAVEL · FASTAPI · MCP",
+      "desc": "Decoupled AI neuro-profiling platform isolating auth/billing in PHP/Laravel from Python FastAPI orchestration and FastMCP tools.",
+      "tags": ["PHP/Laravel", "Python FastAPI", "FastMCP", "PostgreSQL", "Evals"],
+      "blueprintId": "np42"
+    },
+    {
+      "id": "gdg-eval",
+      "title": "GDG AI Hackathon — Eval Engine & MCP",
+      "domainLabel": "ANTIGRAVITY · MCP · EVALS",
+      "desc": "2nd-place agentic workflow on Google Antigravity and MCP with a deterministic evaluation engine (evaluation.engine.ts).",
+      "tags": ["Google Antigravity", "MCP", "evaluation.engine.ts", "Gemini", "Claude"],
+      "blueprintId": "gdg-eval"
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "seoprofy-mcp",
+      "title": "SEOProfy — Production MCP Portal Chat & Structured UI",
+      "domainLabel": "MCP · PORTAL DATA · STRUCTURED UI",
+      "summary": "Production LLM assistant integrated via Model Context Protocol (MCP) to query and manage SEO portal account data and render rich structured UI components rather than plain-text walls.",
+      "mermaidDiagram": "flowchart LR\n    User[\"Portal User\"] --> Chat[\"LLM Chat Client\"]\n    Chat <-->|\"MCP Protocol\"| Server[\"MCP Tool Server\"]\n    Server --> Auth[\"Account Auth & Guardrails\"]\n    Auth --> Portal[\"SEO Portal API / Data\"]\n    Server --> UI[\"Structured UI Components\"]",
+      "tradeOffs": [
+        "Exposed typed MCP tools with strict account-scoping instead of raw database queries.",
+        "Returned structured JSON payloads to render interactive UI components alongside concise text.",
+        "Separated 6-step competitor analysis batch pipelines from interactive low-latency chat."
+      ],
+      "metrics": [
+        "6-step competitor analysis pipeline",
+        "Structured UI component rendering"
+      ],
+      "stack": ["MCP", "TypeScript", "Python", "Structured UI", "LLM Pipelines"],
+      "lenses": ["ai_platform_fde", "architect_presales"]
+    },
+    {
+      "id": "recruter-agent",
+      "title": "Recruter Agent — Multi-Agent Screening & Eval Pipeline",
+      "domainLabel": "@GOOGLE/ADK · QDRANT · LLM-AS-A-JUDGE",
+      "summary": "Autonomous multi-agent candidate evaluation system combining Qdrant Hybrid Search, deterministic rubric scoring, PostgreSQL persistence, and OpenTelemetry tracing.",
+      "mermaidDiagram": "flowchart LR\n    CV[\"CV & Vacancy Input\"] --> Queue[\"RabbitMQ Worker\"]\n    Queue --> Qdrant[(\"Qdrant Hybrid Search\")]\n    Qdrant --> Agents[\"@google/adk Agents\"]\n    Agents --> Judge[\"LLM-as-a-Judge Rubric\"]\n    Judge --> PG[(\"PostgreSQL + OTel\")]\n    PG --> HITL[\"Telegram HITL Review\"]",
+      "tradeOffs": [
+        "Separated factual evidence extraction from rubric scoring to prevent LLM halo-effect bias.",
+        "Combined dense embeddings with sparse BM25 vectors in Qdrant for exact technical skill recall.",
+        "Enforced Telegram Human-in-the-Loop (HITL) gates before any outbound or CV-mutation action."
+      ],
+      "metrics": [
+        "13 automated node:test suites",
+        "Zero-LLM JSON CV ingestion"
+      ],
+      "stack": ["@google/adk", "Node.js ESM", "Qdrant", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Docker"],
+      "lenses": ["ai_platform_fde", "architect_presales"]
+    },
+    {
+      "id": "np42",
+      "title": "np42.dev — Decoupled AI Neuro-Profiling Architecture",
+      "domainLabel": "PHP/LARAVEL · FASTAPI · FASTMCP",
+      "summary": "Multi-service platform isolating transactional domain logic (auth, billing, user state) in PHP/Laravel from Python FastAPI AI pipelines and FastMCP tool servers.",
+      "mermaidDiagram": "flowchart LR\n    Client[\"Web Client\"] --> Laravel[\"PHP / Laravel Core\"]\n    Laravel -->|\"REST / Async Jobs\"| FastAPI[\"Python FastAPI Orchestrator\"]\n    FastAPI --> FastMCP[\"FastMCP Tool Server\"]\n    FastAPI --> Evals[\"Automated Eval Suite\"]\n    Laravel --> PG[(\"PostgreSQL\")]",
+      "tradeOffs": [
+        "Kept auth, billing, and CRUD in Laravel while isolating LLM orchestration in Python FastAPI.",
+        "Exposed domain capabilities via typed FastMCP tools rather than ad-hoc prompt concatenation.",
+        "Gated prompt and model changes behind automated regression evaluation checks."
+      ],
+      "metrics": [
+        "Decoupled transactional vs inference planes",
+        "Typed FastMCP tool contracts"
+      ],
+      "stack": ["PHP 8+ / Laravel", "Python FastAPI", "FastMCP", "PostgreSQL", "Docker"],
+      "lenses": ["architect_presales", "ai_platform_fde"]
+    },
+    {
+      "id": "gdg-eval",
+      "title": "GDG AI Hackathon — Deterministic LLM Evaluation Engine",
+      "domainLabel": "ANTIGRAVITY · MCP · EVALS",
+      "summary": "2nd-place agentic orchestration workflow built on Google Antigravity and MCP, paired with a deterministic TypeScript evaluation engine (evaluation.engine.ts) to score accuracy and enforce output guardrails.",
+      "mermaidDiagram": "flowchart LR\n    Prompt[\"Task & Context\"] --> Agent[\"Antigravity Agent\"]\n    Agent <-->|\"MCP Tools\"| Tools[\"Scoped Tool Servers\"]\n    Agent --> Output[\"Candidate Output\"]\n    Output --> Engine[\"evaluation.engine.ts\"]\n    Engine -->|\"Pass\"| Accept[\"Verified Response\"]\n    Engine -->|\"Fail\"| Retry[\"Bounded Retry / Fallback\"]",
+      "tradeOffs": [
+        "Replaced subjective prompt-only checks with deterministic TypeScript assertion rubrics.",
+        "Bounded agent retry loops to prevent runaway token spend and latency spikes.",
+        "Decoupled model providers (Gemini & Claude) behind uniform MCP tool contracts."
+      ],
+      "metrics": [
+        "2nd Place — GDG AI Hackathon",
+        "Deterministic accuracy scoring"
+      ],
+      "stack": ["TypeScript", "Google Antigravity", "MCP", "Gemini", "Claude"],
+      "lenses": ["ai_platform_fde", "architect_presales"]
+    }
+  ],
+  "architecturalPillars": [
+    {
+      "title": "Regulated & High-Integrity Systems",
+      "desc": "FinTech reconciliation (Binance API, US tax compliance), InfoSec-audited workflows, and strict TDD/SOLID boundaries cutting production defects by 75%."
+    },
+    {
+      "title": "AI Pipelines & Evaluation",
+      "desc": "Production MCP tool routing, structured UI generation, Qdrant hybrid search, and deterministic LLM-as-a-Judge / TypeScript eval harnesses."
+    },
+    {
+      "title": "Discovery & Delivery Alignment",
+      "desc": "Direct CTO/stakeholder scoping, build-vs-buy feasibility, effort estimation, and rapid PoC-to-production roadmaps across B2B engagements."
+    }
+  ],
+  "methodologies": [
+    "Technical Presales & Discovery",
+    "Systemic Architecture",
+    "AI Feasibility & Risk Governance",
+    "SOLID / TDD / Clean Architecture",
+    "Domain-Driven Design (DDD)",
+    "C-level Communication",
+    "Public Tech Talk (Nx Meetup)"
+  ],
+  "education": {
+    "degree": "B.Sc. in Software Engineering",
+    "university": "National Aviation University (NAU)",
+    "date": "2018 - 2023 • Kyiv, Ukraine",
+    "desc": "Focus on software architecture and engineering principles."
+  },
+  "languages": [
+    {
+      "name": "English",
+      "level": "Upper-Intermediate / Fluent in Technical & Client Communication — Int'l Teams, Nx Meetup Tech Talk"
+    },
+    {
+      "name": "Ukrainian",
+      "level": "Native"
+    }
+  ],
+  "cognitiveProfile": [
+    {
+      "title": "Systemic Constructor",
+      "icon": "Network",
+      "desc": "I perceive the product not as a set of standalone objects, but as a network of interconnections. I seamlessly integrate new solutions without disrupting system integrity. Hence my passion for Docker, DOT diagrams, and safe refactoring."
+    },
+    {
+      "title": "Aphantasic Modeling",
+      "icon": "Box",
+      "desc": "The absence of visual imagination frees up massive memory resources for abstractions. I work in a \"clean space\" of logic, providing a critical advantage in complex Backend development and data processing for LLMs."
+    },
+    {
+      "title": "Verbal-Logical Focus",
+      "icon": "MessageSquare",
+      "desc": "My primary tool is internal dialogue and operating with assertions. I \"articulate\" code as a sequence of conditions, making me completely resilient to visual noise and strictly focused on the core algorithm."
+    },
+    {
+      "title": "Kinesthetic Feedback",
+      "icon": "Keyboard",
+      "desc": "To validate ideas, I need to \"type with my hands\", configure the environment, and see results in real-time. This physical interaction with code guarantees a rapid transition from hypothesis to a working feature."
+    }
+  ]
+}
