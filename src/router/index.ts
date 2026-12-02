@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue';
 import CvView from '@/views/CvView.vue';
 import WritingListView from '@/views/WritingListView.vue';
 import WritingPostView from '@/views/WritingPostView.vue';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, updatePageMeta } from '@/utils/seo';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -11,25 +12,39 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
-      meta: { title: 'Ihor Solomianyi — Solutions Architect & Practical AI' },
+      meta: {
+        title: DEFAULT_TITLE,
+        description: DEFAULT_DESCRIPTION,
+      },
     },
     {
       path: '/cv',
       name: 'cv',
       component: CvView,
-      meta: { title: 'CV — Ihor Solomianyi | Solutions Architect & Practical AI' },
+      meta: {
+        title: 'CV — Ihor Solomianyi | Solutions Architect & Practical AI',
+        description:
+          'Interactive engineering CV for Ihor Solomianyi — Solutions Architect specializing in practical AI pipelines (RAG, MCP, evaluation), technical consulting, and scalable backend systems.',
+      },
     },
     {
       path: '/writing',
       name: 'writing',
       component: WritingListView,
-      meta: { title: 'Writing — Ihor Solomianyi' },
+      meta: {
+        title: 'Writing — Ihor Solomianyi',
+        description:
+          'Architecture notes, technical deep-dives, and engineering essays on AI agents, AST indexing, RAG, MCP, and system design by Ihor Solomianyi.',
+      },
     },
     {
       path: '/writing/:slug',
       name: 'writing-post',
       component: WritingPostView,
-      meta: { title: 'Article — Ihor Solomianyi' },
+      meta: {
+        title: 'Article — Ihor Solomianyi',
+        description: DEFAULT_DESCRIPTION,
+      },
     },
   ],
   scrollBehavior() {
@@ -38,9 +53,15 @@ const router = createRouter({
 });
 
 router.afterEach((to) => {
-  if (typeof document !== 'undefined' && to.meta?.title) {
-    document.title = String(to.meta.title);
+  if (to.name === 'writing-post') {
+    return;
   }
+  updatePageMeta({
+    title: String(to.meta?.title ?? DEFAULT_TITLE),
+    description: String(to.meta?.description ?? DEFAULT_DESCRIPTION),
+    path: to.path,
+    type: 'website',
+  });
 });
 
 export default router;

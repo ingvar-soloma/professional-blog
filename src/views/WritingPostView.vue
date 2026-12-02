@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watchEffect } from 'vue';
 import { useRoute, RouterLink } from 'vue-router';
 import { getWritingPostBySlug } from '@/utils/writing';
+import { DEFAULT_DESCRIPTION, updatePageMeta } from '@/utils/seo';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
 import MermaidDiagram from '@/components/MermaidDiagram.vue';
@@ -13,6 +14,27 @@ const roleFitOpen = ref(false);
 const post = computed(() => {
   const slug = String(route.params.slug ?? '');
   return getWritingPostBySlug(slug);
+});
+
+watchEffect(() => {
+  if (post.value) {
+    updatePageMeta({
+      title: `${post.value.title} — Ihor Solomianyi`,
+      description: post.value.summary || DEFAULT_DESCRIPTION,
+      path: `/writing/${post.value.slug}`,
+      type: 'article',
+      image: post.value.ogImage ?? `/og/${post.value.slug}.png`,
+      publishedTime: post.value.date || undefined,
+      tags: post.value.tags,
+    });
+  } else {
+    updatePageMeta({
+      title: 'Article not found — Ihor Solomianyi',
+      description: DEFAULT_DESCRIPTION,
+      path: route.path,
+      type: 'website',
+    });
+  }
 });
 </script>
 

@@ -8,6 +8,7 @@ export interface WritingPostMeta {
   readTime: string;
   summary: string;
   tags: string[];
+  ogImage?: string;
   visibility: 'public' | 'private';
 }
 
@@ -108,6 +109,7 @@ const parsedPosts: WritingPost[] = Object.entries(rawModules)
       readTime: String(data.readTime ?? '3 min read'),
       summary: String(data.summary ?? ''),
       tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+      ogImage: data.ogImage ? String(data.ogImage) : undefined,
       visibility: (data.visibility === 'private' ? 'private' : 'public') as 'public' | 'private',
       rawMarkdown: content,
       blocks: splitMarkdownBlocks(content),
