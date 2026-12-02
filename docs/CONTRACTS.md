@@ -116,6 +116,7 @@ export interface CvData {
 ```
 
 ### 1.2 Backward-Compatibility Notes for `recruter-agent`
+
 1. **No JSX/Component references:** `icon` fields are plain strings, allowing `JSON.parse(await fs.readFile(CV_JSON_PATH, 'utf-8'))` directly in `src/db.js` — eliminating the slow Gemini extraction step in `getResumeData()` and `getResumeEmbedding()`.
 2. **`AdaptationAgent` (`src/services/adaptation.js`)** mutates `header.title`, `summary`, `skills`, and `experience[].achievements`, while preserving `roleLenses`, `blueprints`, `education`, and `languages`.
 3. **Runtime Injection (`src/services/resume-pdf.js`):** Vue `/cv` reads `window.__INJECTED_CV_DATA__` via deep-merge over `public/cv.json` (and accepts optional `?lens=architect_presales|ai_platform_fde` query param).
@@ -125,16 +126,19 @@ export interface CvData {
 ## 2. Public API: Availability Check & Match Evaluation
 
 ### 2.1 `GET /api/public/match-jd/status` (Silent Quota & Feature-Flag Gate)
+
 Called by the Vue frontend on mount. If `enabled === false` OR `available === false`, the UI **omits** the `Check Role Fit (AI)` button completely.
 
 - **Optional Header (Private Testing):** `X-Preview-Token: <MATCH_PREVIEW_TOKEN>` bypasses `PUBLIC_MATCH_ENABLED=false` for owner testing.
 - **Response (`200 OK`):**
+
 ```json
 {
   "enabled": false,
   "available": false
 }
 ```
+
 *(Does not expose exact quota counters or internal limits to public callers.)*
 
 ### 2.2 `POST /api/public/match-jd`
@@ -249,6 +253,7 @@ Called by the Vue frontend on mount. If `enabled === false` OR `available === fa
 ```
 
 ### 2.4 Error Responses
+
 - `400 Bad Request`: Validation failure (`jobDescription` < 50 or > 6,000 chars).
 - `403 Forbidden`: Turnstile verification failed or missing `X-Preview-Token` while `PUBLIC_MATCH_ENABLED=false`.
 - `429 Too Many Requests`: Daily global or per-IP limit exceeded.
@@ -383,6 +388,9 @@ Receives compact Git + MicroIndex / Agent-synthesized deltas for any user-config
 ```
 
 ### 3.4 Telegram HITL Callback Contract
-- `disc_apply_<proposalId>` -> `[Add to CV + Qdrant]`: validates JSON schema, updates `public/cv.json`, upserts `suggestedPublicChunk` to Qdrant (`visibility: "public"`), marks proposal `APPLIED`.
+
+- `disc_apply_<proposalId>` -> `[Add to CV + Qdrant]`: validates JSON schema, creates a timestamped backup in `data/backups/`, updates `public/cv.json`, upserts `suggestedPublicChunk` to Qdrant (`visibility: "public"`), stores `backup_file` + `indexed_doc_id`, marks proposal `APPLIED`, and offers a 1-click `[↩️ Відкотити зміни]` (`disc_rollback_<proposalId>`) button.
+- `disc_rollback_<proposalId>` -> `[↩️ Відкотити зміни]`: restores `public/cv.json` from `backup_file` (after taking a pre-rollback `-pre` safety snapshot), deletes the indexed document chunks from Qdrant and PostgreSQL `documents`, refreshes CV embeddings, and marks proposal `ROLLED_BACK`.
 - `disc_task_<proposalId>` -> `[Create Task]`: records follow-up task in PostgreSQL (`status: 'TASK_CREATED'`).
 - `disc_ignore_<proposalId>` -> `[Ignore]`: marks proposal `IGNORED` permanently.
+- `/rollback` / `/rollback_cv` / `↩️ Відкат CV`: lists recent `data/backups/cv-backup-*.json` snapshots and applied discovery proposals with 1-tap `cv_rb_latest`, `cv_rb_<fileName>`, or `disc_rollback_<proposalId>` inline actions (plus 1-click undo of the rollback via the `-pre` safety snapshot).
