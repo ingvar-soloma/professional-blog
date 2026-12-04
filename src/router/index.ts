@@ -50,11 +50,11 @@ const router = createRouter({
     ...writingAliasRoutes,
     {
       path: '/blog',
-      redirect: '/writing',
+      redirect: { path: '/writing', query: { from: 'legacy-blog' } },
     },
     {
       path: '/blog/:pathMatch(.*)*',
-      redirect: '/writing',
+      redirect: { path: '/writing', query: { from: 'legacy-blog' } },
     },
     {
       path: '/writing/:slug',

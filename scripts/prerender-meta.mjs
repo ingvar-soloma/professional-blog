@@ -342,8 +342,8 @@ function main() {
 
   // 5. Legacy /blog redirects (/blog, /blog/guarding-design-systems-css-lint-git-hooks -> /writing)
   const legacyRedirects = [
-    { from: ['blog'], to: `${SITE_URL}/writing` },
-    { from: ['blog', 'guarding-design-systems-css-lint-git-hooks'], to: `${SITE_URL}/writing` },
+    { from: ['blog'], to: `${SITE_URL}/writing?from=legacy-blog` },
+    { from: ['blog', 'guarding-design-systems-css-lint-git-hooks'], to: `${SITE_URL}/writing?from=legacy-blog` },
   ];
 
   for (const item of legacyRedirects) {
@@ -355,7 +355,7 @@ function main() {
         title: 'Writing — Ihor Solomianyi',
         description:
           'Architecture notes, technical deep-dives, and engineering essays on AI agents, AST indexing, RAG, MCP, and system design by Ihor Solomianyi.',
-        url: item.to,
+        url: `${SITE_URL}/writing`,
         type: 'website',
         imageUrl: `${SITE_URL}/og/default.png`,
         redirectUrl: item.to,
