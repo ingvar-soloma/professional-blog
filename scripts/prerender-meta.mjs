@@ -334,16 +334,46 @@ function main() {
         'utf8'
       );
     }
+
+    const legacyBlogPostPath = path.join(distDir, 'blog', post.slug, 'index.html');
+    fs.mkdirSync(path.dirname(legacyBlogPostPath), { recursive: true });
+    fs.writeFileSync(
+      legacyBlogPostPath,
+      injectMetaIntoHtml(templateHtml, { ...postMeta, redirectUrl: canonicalUrl }),
+      'utf8'
+    );
   }
 
   console.log(
     `Prerendered meta & OG images for ${staticRoutes.length} static routes and ${posts.length} writing posts.`
   );
 
-  // 5. Legacy /blog redirects (/blog, /blog/guarding-design-systems-css-lint-git-hooks -> /writing)
+  // 5. Legacy /blog index redirect (/blog -> /writing?from=legacy-blog)
   const legacyRedirects = [
     { from: ['blog'], to: `${SITE_URL}/writing?from=legacy-blog` },
-    { from: ['blog', 'guarding-design-systems-css-lint-git-hooks'], to: `${SITE_URL}/writing?from=legacy-blog` },
+  ];
+
+  for (const item of legacyRedirects) {
+    const outPath = path.join(distDir, ...item.from, 'index.html');
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(
+      outPath,
+      injectMetaIntoHtml(templateHtml, {
+        title: 'Writing — Ihor Solomianyi',
+        description:
+          'Architecture notes, technical deep-dives, and engineering essays on AI agents, AST indexing, RAG, MCP, and system design by Ihor Solomianyi.',
+        url: `${SITE_URL}/writing`,
+        type: 'website',
+        imageUrl: `${SITE_URL}/og/default.png`,
+        redirectUrl: item.to,
+      }),
+      'utf8'
+    );
+  }
+
+  // 5. Legacy /blog index redirect (/blog -> /writing?from=legacy-blog)
+  const legacyRedirects = [
+    { from: ['blog'], to: `${SITE_URL}/writing?from=legacy-blog` },
   ];
 
   for (const item of legacyRedirects) {

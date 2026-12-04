@@ -15,6 +15,11 @@ const writingAliasRoutes = getAllWritingPosts().flatMap((post) =>
     }))
 );
 
+const legacyBlogPostRedirects = getAllWritingPosts().map((post) => ({
+  path: `/blog/${post.slug}`,
+  redirect: `/writing/${post.slug}`,
+}));
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -48,6 +53,7 @@ const router = createRouter({
       },
     },
     ...writingAliasRoutes,
+    ...legacyBlogPostRedirects,
     {
       path: '/blog',
       redirect: { path: '/writing', query: { from: 'legacy-blog' } },
