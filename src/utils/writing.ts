@@ -121,7 +121,7 @@ const parsedPosts: WritingPost[] = Object.entries(rawModules)
       aliases: Array.isArray(data.aliases) ? data.aliases.map(String) : [],
       linkedinPosts: Array.isArray(data.linkedinPosts)
         ? data.linkedinPosts
-            .map((entry) => {
+            .map((entry): LinkedInPostMeta | null => {
               const [title = '', url = '', metrics = ''] = String(entry)
                 .split('|')
                 .map((part) => part.trim());
