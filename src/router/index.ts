@@ -4,6 +4,16 @@ import CvView from '@/views/CvView.vue';
 import WritingListView from '@/views/WritingListView.vue';
 import WritingPostView from '@/views/WritingPostView.vue';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, updatePageMeta } from '@/utils/seo';
+import { getAllWritingPosts } from '@/utils/writing';
+
+const writingAliasRoutes = getAllWritingPosts().flatMap((post) =>
+  (post.aliases ?? [])
+    .filter((alias) => alias && alias !== post.slug)
+    .map((alias) => ({
+      path: `/writing/${alias}`,
+      redirect: `/writing/${post.slug}`,
+    }))
+);
 
 const router = createRouter({
   history: createWebHistory(),
@@ -37,6 +47,7 @@ const router = createRouter({
           'Architecture notes, technical deep-dives, and engineering essays on AI agents, AST indexing, RAG, MCP, and system design by Ihor Solomianyi.',
       },
     },
+    ...writingAliasRoutes,
     {
       path: '/writing/:slug',
       name: 'writing-post',

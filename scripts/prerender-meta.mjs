@@ -163,6 +163,7 @@ function buildMetaBlock({
   imageUrl,
   publishedTime,
   tags = [],
+  redirectUrl,
 }) {
   const lines = [
     `<title>${escapeHtml(title)}</title>`,
@@ -192,6 +193,11 @@ function buildMetaBlock({
     for (const tag of tags) {
       lines.push(`    <meta property="article:tag" content="${escapeHtml(tag)}" />`);
     }
+  }
+
+  if (redirectUrl) {
+    lines.push(`    <meta http-equiv="refresh" content="0; url=${escapeHtml(redirectUrl)}" />`);
+    lines.push(`    <script>window.location.replace(${JSON.stringify(redirectUrl)});</script>`);
   }
 
   return lines.join('\n');
@@ -245,6 +251,7 @@ function main() {
             summary: meta.summary || DEFAULT_DESCRIPTION,
             tags: Array.isArray(meta.tags) ? meta.tags : [],
             ogImage: meta.ogImage || '',
+            aliases: Array.isArray(meta.aliases) ? meta.aliases : [],
             visibility: meta.visibility === 'private' ? 'private' : 'public',
           };
         })
@@ -302,21 +309,31 @@ function main() {
       writeOgPng(path.join(ogDir, `${post.slug}.png`), postSvg);
     }
 
+    const canonicalUrl = `${SITE_URL}/writing/${post.slug}`;
+    const postMeta = {
+      title: `${post.title} — Ihor Solomianyi`,
+      description: post.summary,
+      url: canonicalUrl,
+      type: 'article',
+      imageUrl: imagePath,
+      publishedTime: post.date || undefined,
+      tags: post.tags,
+    };
+
     const postHtmlPath = path.join(distDir, 'writing', post.slug, 'index.html');
     fs.mkdirSync(path.dirname(postHtmlPath), { recursive: true });
-    fs.writeFileSync(
-      postHtmlPath,
-      injectMetaIntoHtml(templateHtml, {
-        title: `${post.title} — Ihor Solomianyi`,
-        description: post.summary,
-        url: `${SITE_URL}/writing/${post.slug}`,
-        type: 'article',
-        imageUrl: imagePath,
-        publishedTime: post.date || undefined,
-        tags: post.tags,
-      }),
-      'utf8'
-    );
+    fs.writeFileSync(postHtmlPath, injectMetaIntoHtml(templateHtml, postMeta), 'utf8');
+
+    for (const alias of post.aliases) {
+      if (!alias || alias === post.slug) continue;
+      const aliasHtmlPath = path.join(distDir, 'writing', alias, 'index.html');
+      fs.mkdirSync(path.dirname(aliasHtmlPath), { recursive: true });
+      fs.writeFileSync(
+        aliasHtmlPath,
+        injectMetaIntoHtml(templateHtml, { ...postMeta, redirectUrl: canonicalUrl }),
+        'utf8'
+      );
+    }
   }
 
   console.log(

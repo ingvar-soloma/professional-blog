@@ -1,6 +1,12 @@
 import { marked } from 'marked';
 import hljs from 'highlight.js';
 
+export interface LinkedInPostMeta {
+  title: string;
+  url: string;
+  metrics?: string;
+}
+
 export interface WritingPostMeta {
   slug: string;
   title: string;
@@ -9,6 +15,8 @@ export interface WritingPostMeta {
   summary: string;
   tags: string[];
   ogImage?: string;
+  aliases?: string[];
+  linkedinPosts?: LinkedInPostMeta[];
   visibility: 'public' | 'private';
 }
 
@@ -110,6 +118,17 @@ const parsedPosts: WritingPost[] = Object.entries(rawModules)
       summary: String(data.summary ?? ''),
       tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
       ogImage: data.ogImage ? String(data.ogImage) : undefined,
+      aliases: Array.isArray(data.aliases) ? data.aliases.map(String) : [],
+      linkedinPosts: Array.isArray(data.linkedinPosts)
+        ? data.linkedinPosts
+            .map((entry) => {
+              const [title = '', url = '', metrics = ''] = String(entry)
+                .split('|')
+                .map((part) => part.trim());
+              return title && url ? { title, url, metrics: metrics || undefined } : null;
+            })
+            .filter((item): item is LinkedInPostMeta => item !== null)
+        : [],
       visibility: (data.visibility === 'private' ? 'private' : 'public') as 'public' | 'private',
       rawMarkdown: content,
       blocks: splitMarkdownBlocks(content),

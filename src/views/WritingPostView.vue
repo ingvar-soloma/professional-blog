@@ -81,6 +81,41 @@ watchEffect(() => {
             <MermaidDiagram v-else-if="block.type === 'mermaid'" :code="block.code" />
           </template>
         </article>
+
+        <section
+          v-if="post.linkedinPosts?.length"
+          class="max-w-3xl mt-gutter-xl pt-gutter-xl border-t border-outline-variant dark:border-dark-outline-variant"
+        >
+          <p class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-md">
+            Discussion on LinkedIn
+          </p>
+          <div class="grid gap-gutter-md md:grid-cols-2">
+            <a
+              v-for="item in post.linkedinPosts"
+              :key="item.url"
+              :href="item.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-gutter-lg rounded-md border border-outline-variant dark:border-dark-outline-variant bg-surface-elevated dark:bg-dark-surface-elevated hover:border-primary dark:hover:border-dark-primary transition-colors flex flex-col justify-between gap-gutter-sm"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-primary dark:text-dark-primary mb-gutter-xs">
+                  <span>LINKEDIN POST</span>
+                  <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                </div>
+                <p class="font-medium text-on-surface dark:text-dark-on-surface leading-snug">
+                  {{ item.title }}
+                </p>
+              </div>
+              <p
+                v-if="item.metrics"
+                class="font-mono text-mono-sm text-on-surface-variant dark:text-dark-on-surface-variant tabular-nums pt-gutter-xs border-t border-outline-variant/60 dark:border-dark-outline-variant/60"
+              >
+                {{ item.metrics }}
+              </p>
+            </a>
+          </div>
+        </section>
       </div>
 
       <div v-else class="py-section">

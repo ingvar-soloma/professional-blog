@@ -12,6 +12,11 @@ tags:
   - AI
   - Performance
 ogImage: "/og/ast-indexing-np42-card.png"
+aliases:
+  - ast-indexing-microindex
+linkedinPosts:
+  - "Why I banned my AI agents from using Grep | https://lnkd.in/p/dz5xkE6E | 215+ reactions · 86 comments · 9 reposts · 55.3k+ impressions"
+  - "Indexer + Skills: How to actually force an AI agent to use your MCP (with rg + ±30L benchmarks) | https://lnkd.in/p/d8j6EC3x | Follow-up: rg ±30L benchmarks & microindex-mcp"
 visibility: public
 ---
 
