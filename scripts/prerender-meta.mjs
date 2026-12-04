@@ -237,25 +237,25 @@ function main() {
   // 2. Load public writing posts
   const posts = fs.existsSync(writingDir)
     ? fs
-        .readdirSync(writingDir)
-        .filter((f) => f.endsWith('.md'))
-        .map((f) => {
-          const slug = f.replace(/\.md$/, '');
-          const raw = fs.readFileSync(path.join(writingDir, f), 'utf8');
-          const meta = parseFrontmatter(raw);
-          return {
-            slug,
-            title: meta.title || slug,
-            date: meta.date || '',
-            readTime: meta.readTime || '',
-            summary: meta.summary || DEFAULT_DESCRIPTION,
-            tags: Array.isArray(meta.tags) ? meta.tags : [],
-            ogImage: meta.ogImage || '',
-            aliases: Array.isArray(meta.aliases) ? meta.aliases : [],
-            visibility: meta.visibility === 'private' ? 'private' : 'public',
-          };
-        })
-        .filter((p) => p.visibility === 'public')
+      .readdirSync(writingDir)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => {
+        const slug = f.replace(/\.md$/, '');
+        const raw = fs.readFileSync(path.join(writingDir, f), 'utf8');
+        const meta = parseFrontmatter(raw);
+        return {
+          slug,
+          title: meta.title || slug,
+          date: meta.date || '',
+          readTime: meta.readTime || '',
+          summary: meta.summary || DEFAULT_DESCRIPTION,
+          tags: Array.isArray(meta.tags) ? meta.tags : [],
+          ogImage: meta.ogImage || '',
+          aliases: Array.isArray(meta.aliases) ? meta.aliases : [],
+          visibility: meta.visibility === 'private' ? 'private' : 'public',
+        };
+      })
+      .filter((p) => p.visibility === 'public')
     : [];
 
   // 3. Static pages (/cv, /writing)
