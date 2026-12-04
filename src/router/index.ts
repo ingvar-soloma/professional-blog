@@ -49,6 +49,14 @@ const router = createRouter({
     },
     ...writingAliasRoutes,
     {
+      path: '/blog',
+      redirect: '/writing',
+    },
+    {
+      path: '/blog/:pathMatch(.*)*',
+      redirect: '/writing',
+    },
+    {
       path: '/writing/:slug',
       name: 'writing-post',
       component: WritingPostView,

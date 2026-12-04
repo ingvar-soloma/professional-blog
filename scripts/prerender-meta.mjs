@@ -339,6 +339,30 @@ function main() {
   console.log(
     `Prerendered meta & OG images for ${staticRoutes.length} static routes and ${posts.length} writing posts.`
   );
+
+  // 5. Legacy /blog redirects (/blog, /blog/guarding-design-systems-css-lint-git-hooks -> /writing)
+  const legacyRedirects = [
+    { from: ['blog'], to: `${SITE_URL}/writing` },
+    { from: ['blog', 'guarding-design-systems-css-lint-git-hooks'], to: `${SITE_URL}/writing` },
+  ];
+
+  for (const item of legacyRedirects) {
+    const outPath = path.join(distDir, ...item.from, 'index.html');
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(
+      outPath,
+      injectMetaIntoHtml(templateHtml, {
+        title: 'Writing — Ihor Solomianyi',
+        description:
+          'Architecture notes, technical deep-dives, and engineering essays on AI agents, AST indexing, RAG, MCP, and system design by Ihor Solomianyi.',
+        url: item.to,
+        type: 'website',
+        imageUrl: `${SITE_URL}/og/default.png`,
+        redirectUrl: item.to,
+      }),
+      'utf8'
+    );
+  }
 }
 
 main();
