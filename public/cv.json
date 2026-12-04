@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "updatedAt": "2026-12-01T02:54:00Z",
+  "updatedAt": "2026-12-04T14:33:00Z",
   "header": {
     "name": "Ihor Solomianyi",
     "title": "Solutions Architect | Technical Consulting & AI Integration",
@@ -384,6 +384,21 @@
         "Claude"
       ],
       "blueprintId": "gdg-eval"
+    },
+    {
+      "id": "microindex-mcp",
+      "title": "MicroIndex MCP (Open Source)",
+      "domainLabel": "TREE-SITTER · LANCEDB · FASTMCP",
+      "desc": "Zero-cloud local AST code indexer & 2-tool FastMCP server (~580 LOC Python) replacing blind grep/ripgrep loops, cutting agent context tokens by 90.4% vs. rg (±30L) and 98.8% vs. full-file reads across 329-file polyglot repos.",
+      "tags": [
+        "Python",
+        "Tree-sitter",
+        "LanceDB",
+        "FastMCP",
+        "AST",
+        "RAG"
+      ],
+      "blueprintId": "microindex-mcp"
     }
   ],
   "blueprints": [
@@ -494,6 +509,35 @@
         "MCP",
         "Gemini",
         "Claude"
+      ],
+      "lenses": [
+        "ai_platform_fde",
+        "architect_presales"
+      ]
+    },
+    {
+      "id": "microindex-mcp",
+      "title": "microindex-mcp — Zero-Cloud AST Indexing & MCP Retrieval",
+      "domainLabel": "TREE-SITTER · LANCEDB · FASTMCP",
+      "summary": "Open-source (~580 LOC Python) local AST indexer and minimal 2-tool FastMCP server built with Tree-sitter, all-MiniLM-L6-v2, and LanceDB, paired with AGENT_RULES.md governance and a 3-way CLI benchmark suite (make bench-repo).",
+      "mermaidDiagram": "flowchart LR\n    Agent[\"AI-IDE / CLI Agent\"] -->|\"MCP stdio (2 tools)\"| Server[\"mcp_server.py (FastMCP)\"]\n    Server -->|\"AST Chunking (max 1500 chars)\"| TS[\"Tree-sitter (py, php, vue, ts, js)\"]\n    TS -->|\"384d Embeddings (Offline)\"| ST[\"all-MiniLM-L6-v2\"]\n    ST -->|\"SHA-256 Incremental\"| LDB[\"LanceDB (.lancedb_data)\"]",
+      "tradeOffs": [
+        "Exposed a minimal 2-tool MCP surface (search_code, get_code_chunk) instead of 15+ graph/Cypher tools to avoid system-prompt bloat and routing errors.",
+        "Used recursive Tree-sitter AST chunking (1,500-char budget) with SHA-256 incremental hashing, never splitting functions or Vue <script> blocks mid-line.",
+        "Honest trade-off documented via 5-repo benchmarks: pure dense v1.0-lite cuts tokens by 76–90% vs. rg (±30L), while exact camelCase/event recall (0.80 vs 1.00 Hit@5 on np42.dev) motivates v2.0-hybrid BM25."
+      ],
+      "metrics": [
+        "-90.4% tokens vs. rg ±30L (-98.8% vs. full-file) on 329-file np42.dev",
+        "15.9 ms avg warm query latency, 100% offline (<30 MB on disk)",
+        "Benchmarked across 5 repos (v1.0-lite open-source starter)"
+      ],
+      "stack": [
+        "Python 3.12",
+        "FastMCP",
+        "Tree-sitter",
+        "LanceDB",
+        "SentenceTransformers",
+        "pytest"
       ],
       "lenses": [
         "ai_platform_fde",

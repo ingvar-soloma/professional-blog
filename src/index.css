@@ -269,6 +269,19 @@ html {
   color: var(--color-dark-primary);
 }
 
+.editorial-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 6px;
+  border: 1px solid var(--color-outline-variant);
+}
+
+.dark .editorial-prose img {
+  border-color: var(--color-dark-outline-variant);
+}
+
 /* Forced Light Mode & 2-Page A4 Print Fidelity */
 @page {
   size: A4;
