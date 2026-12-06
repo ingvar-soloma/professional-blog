@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watchEffect, onBeforeUnmount } from 'vue';
 import { RouterLink } from 'vue-router';
 import { Terminal, Printer } from 'lucide-vue-next';
 import { useCvData } from '@/composables/useCvData';
@@ -41,13 +41,30 @@ function openBlueprint(blueprintId?: string) {
     cvData.value.blueprints.find((b) => b.id === blueprintId) ?? null;
 }
 
+const initialTitle = typeof document !== 'undefined' ? document.title : '';
+
+watchEffect(() => {
+  if (typeof document === 'undefined') return;
+  const name = cvData.value.header.name;
+  const lensLabel = currentLensConfig.value.label;
+  if (name && lensLabel) {
+    document.title = `${name} - CV (${lensLabel})`;
+  }
+});
+
+onBeforeUnmount(() => {
+  if (typeof document !== 'undefined' && initialTitle) {
+    document.title = initialTitle;
+  }
+});
+
 function handlePrint() {
   window.print();
 }
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface">
+  <div class="min-h-screen flex flex-col print:block print:min-h-0 bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface">
     <!-- Top Utility Bar (Hidden in Print) -->
     <header
       class="sticky top-0 z-30 bg-surface dark:bg-dark-surface border-b border-outline-variant dark:border-dark-outline-variant print:hidden"
@@ -119,7 +136,7 @@ function handlePrint() {
     </header>
 
     <!-- Main Editorial CV Document -->
-    <main class="cv-print-root flex-1 w-full max-w-5xl mx-auto px-gutter-lg md:px-page-margin py-section">
+    <main class="cv-print-root flex-1 print:flex-none w-full max-w-5xl mx-auto px-gutter-lg md:px-page-margin py-section">
       <!-- Editorial Header -->
       <section class="cv-print-header pb-gutter-xl border-b border-outline-variant dark:border-dark-outline-variant">
         <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface dark:text-dark-on-surface mb-gutter-sm text-balance">
@@ -191,7 +208,7 @@ function handlePrint() {
               <div
                 v-for="group in orderedSkillEntries"
                 :key="group.category"
-                class="py-gutter-md print:py-1.5 grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-gutter-sm sm:gap-gutter-lg items-baseline"
+                class="py-gutter-md print:py-1 print:break-inside-avoid grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-gutter-sm sm:gap-gutter-lg items-baseline"
               >
                 <div class="sm:col-span-4 print:col-span-4">
                   <h3 class="font-title text-title-md print:text-[12px] print:leading-[16px] text-on-surface dark:text-dark-on-surface">
@@ -319,7 +336,7 @@ function handlePrint() {
               <div
                 v-for="pillar in cvData.architecturalPillars"
                 :key="pillar.title"
-                class="py-gutter-sm print:py-1.5 grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-gutter-sm sm:gap-gutter-lg items-baseline"
+                class="py-gutter-sm print:py-1 print:break-inside-avoid grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-gutter-sm sm:gap-gutter-lg items-baseline"
               >
                 <div class="sm:col-span-4 print:col-span-4">
                   <h3 class="font-title text-title-md print:text-[11.5px] print:leading-[15px] text-on-surface dark:text-dark-on-surface">
@@ -338,7 +355,7 @@ function handlePrint() {
       </div>
 
       <!-- Education & Languages Footer -->
-      <footer class="cv-print-compact pt-gutter-xl mt-gutter-lg print:mt-2 border-t border-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+      <footer class="cv-print-compact pt-gutter-xl mt-gutter-lg print:mt-1.5 print:block print:break-inside-avoid border-t border-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
         <div class="font-body text-body-md text-on-surface-variant dark:text-dark-on-surface-variant">
           <span class="font-label text-label-lg print:text-[11.5px] text-on-surface dark:text-dark-on-surface">
             Education &amp; Languages:
