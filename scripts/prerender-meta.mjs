@@ -155,6 +155,46 @@ function writeOgPng(outPath, svgString) {
   fs.writeFileSync(outPath, pngBuffer);
 }
 
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildJsonLd({ title, description, url, type, imageUrl, publishedTime, tags = [], sameAs = [] }) {
+  const person = {
+    '@type': 'Person',
+    name: SITE_NAME,
+    url: SITE_URL,
+    jobTitle: 'Solutions Architect & Practical AI Consultant',
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+
+  if (type === 'article') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      url,
+      image: imageUrl,
+      ...(publishedTime ? { datePublished: publishedTime } : {}),
+      ...(tags.length ? { keywords: tags.join(', ') } : {}),
+      author: person,
+      publisher: person,
+    };
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    ...person,
+    description,
+  };
+}
+
 function buildMetaBlock({
   title,
   description,
@@ -164,12 +204,14 @@ function buildMetaBlock({
   publishedTime,
   tags = [],
   redirectUrl,
+  sameAs = [],
 }) {
   const lines = [
     `<title>${escapeHtml(title)}</title>`,
     `    <meta name="description" content="${escapeHtml(description)}" />`,
     `    <meta name="author" content="${escapeHtml(SITE_NAME)}" />`,
     `    <link rel="canonical" href="${escapeHtml(url)}" />`,
+    `    <link rel="alternate" type="application/rss+xml" title="${escapeHtml(SITE_NAME)} — Writing" href="${SITE_URL}/rss.xml" />`,
     `    <meta property="og:type" content="${escapeHtml(type)}" />`,
     `    <meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
     `    <meta property="og:title" content="${escapeHtml(title)}" />`,
@@ -198,6 +240,19 @@ function buildMetaBlock({
   if (redirectUrl) {
     lines.push(`    <meta http-equiv="refresh" content="0; url=${escapeHtml(redirectUrl)}" />`);
     lines.push(`    <script>window.location.replace(${JSON.stringify(redirectUrl)});</script>`);
+  } else {
+    const jsonLd = buildJsonLd({
+      title,
+      description,
+      url,
+      type,
+      imageUrl,
+      publishedTime,
+      tags,
+      sameAs,
+    });
+    const safeJson = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+    lines.push(`    <script type="application/ld+json">${safeJson}</script>`);
   }
 
   return lines.join('\n');
@@ -206,11 +261,12 @@ function buildMetaBlock({
 function injectMetaIntoHtml(templateHtml, metaOptions) {
   let html = templateHtml;
 
-  // Strip existing SEO/OG/Twitter/canonical tags so we replace cleanly
+  // Strip existing SEO/OG/Twitter/canonical/RSS/JSON-LD tags so we replace cleanly
   html = html.replace(/<title>[\s\S]*?<\/title>\s*/gi, '');
   html = html.replace(/<meta\s+name="(?:description|author|twitter:[^"]+)"[^>]*>\s*/gi, '');
   html = html.replace(/<meta\s+property="(?:og:[^"]+|article:[^"]+)"[^>]*>\s*/gi, '');
-  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+  html = html.replace(/<link\s+rel="(?:canonical|alternate)"[^>]*>\s*/gi, '');
+  html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, '');
   html = html.replace(/<!--\s*(?:Open Graph|Twitter \/ X)\s*-->\s*/gi, '');
 
   const metaBlock = buildMetaBlock(metaOptions);
@@ -256,7 +312,37 @@ function main() {
         };
       })
       .filter((p) => p.visibility === 'public')
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
     : [];
+
+  let sameAs = [];
+  let cvUpdatedAt = new Date().toISOString().slice(0, 10);
+  const cvPath = path.join(rootDir, 'public', 'cv.json');
+  if (fs.existsSync(cvPath)) {
+    try {
+      const cv = JSON.parse(fs.readFileSync(cvPath, 'utf8'));
+      sameAs = [cv?.header?.linkedin, cv?.header?.github].filter(Boolean);
+      if (cv?.updatedAt) {
+        cvUpdatedAt = String(cv.updatedAt).slice(0, 10);
+      }
+    } catch {
+      // ignore malformed cv.json here; prebuild validator handles it
+    }
+  }
+
+  // Inject JSON-LD + RSS link into root index.html
+  fs.writeFileSync(
+    indexHtmlPath,
+    injectMetaIntoHtml(templateHtml, {
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
+      url: `${SITE_URL}/`,
+      type: 'website',
+      imageUrl: `${SITE_URL}/og/default.png`,
+      sameAs,
+    }),
+    'utf8'
+  );
 
   // 3. Static pages (/cv, /writing)
   const staticRoutes = [
@@ -286,7 +372,11 @@ function main() {
 
   for (const route of staticRoutes) {
     fs.mkdirSync(path.dirname(route.outPath), { recursive: true });
-    fs.writeFileSync(route.outPath, injectMetaIntoHtml(templateHtml, route.meta), 'utf8');
+    fs.writeFileSync(
+      route.outPath,
+      injectMetaIntoHtml(templateHtml, { ...route.meta, sameAs }),
+      'utf8'
+    );
   }
 
   // 4. Writing posts (/writing/<slug>/index.html + /og/<slug>.png)
@@ -322,7 +412,11 @@ function main() {
 
     const postHtmlPath = path.join(distDir, 'writing', post.slug, 'index.html');
     fs.mkdirSync(path.dirname(postHtmlPath), { recursive: true });
-    fs.writeFileSync(postHtmlPath, injectMetaIntoHtml(templateHtml, postMeta), 'utf8');
+    fs.writeFileSync(
+      postHtmlPath,
+      injectMetaIntoHtml(templateHtml, { ...postMeta, sameAs }),
+      'utf8'
+    );
 
     for (const alias of post.aliases) {
       if (!alias || alias === post.slug) continue;
@@ -370,6 +464,80 @@ function main() {
       'utf8'
     );
   }
+  // 6. Generate sitemap.xml, robots.txt, and rss.xml
+  const sitemapEntries = [
+    { loc: `${SITE_URL}/`, lastmod: cvUpdatedAt, priority: '1.0' },
+    { loc: `${SITE_URL}/cv`, lastmod: cvUpdatedAt, priority: '0.9' },
+    { loc: `${SITE_URL}/writing`, lastmod: posts[0]?.date || cvUpdatedAt, priority: '0.9' },
+    { loc: `${SITE_URL}/llms.txt`, lastmod: cvUpdatedAt, priority: '0.5' },
+    ...posts.map((post) => ({
+      loc: `${SITE_URL}/writing/${post.slug}`,
+      lastmod: post.date || cvUpdatedAt,
+      priority: '0.8',
+    })),
+  ];
+
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapEntries.map(
+      (e) =>
+        `  <url>\n    <loc>${escapeXml(e.loc)}</loc>\n    <lastmod>${escapeXml(e.lastmod)}</lastmod>\n    <priority>${e.priority}</priority>\n  </url>`
+    ),
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+
+  const rssItems = posts
+    .map((post) => {
+      const link = `${SITE_URL}/writing/${post.slug}`;
+      const pubDate = post.date ? new Date(`${post.date}T00:00:00Z`).toUTCString() : new Date().toUTCString();
+      const categories = post.tags
+        .map((tag) => `      <category>${escapeXml(tag)}</category>`)
+        .join('\n');
+      return [
+        '    <item>',
+        `      <title>${escapeXml(post.title)}</title>`,
+        `      <link>${escapeXml(link)}</link>`,
+        `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
+        `      <pubDate>${pubDate}</pubDate>`,
+        `      <description>${escapeXml(post.summary)}</description>`,
+        ...(categories ? [categories] : []),
+        '    </item>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  const rssXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${escapeXml(SITE_NAME)} — Writing</title>`,
+    `    <link>${SITE_URL}/writing</link>`,
+    `    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />`,
+    `    <description>${escapeXml(DEFAULT_DESCRIPTION)}</description>`,
+    '    <language>en-us</language>',
+    `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
+    rssItems,
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
+
+  console.log(
+    `Generated sitemap.xml (${sitemapEntries.length} URLs), robots.txt, and rss.xml (${posts.length} items).`
+  );
 }
 
 main();

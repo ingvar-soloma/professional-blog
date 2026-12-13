@@ -2,6 +2,7 @@
 import { ref, computed, watchEffect } from 'vue';
 import { useRoute, RouterLink } from 'vue-router';
 import { getWritingPostBySlug } from '@/utils/writing';
+import { splitMarkdownBlocks } from '@/utils/writingRender';
 import { DEFAULT_DESCRIPTION, updatePageMeta } from '@/utils/seo';
 import AppHeader from '@/components/AppHeader.vue';
 import AppFooter from '@/components/AppFooter.vue';
@@ -15,6 +16,8 @@ const post = computed(() => {
   const slug = String(route.params.slug ?? '');
   return getWritingPostBySlug(slug);
 });
+
+const postBlocks = computed(() => (post.value ? splitMarkdownBlocks(post.value.rawMarkdown) : []));
 
 watchEffect(() => {
   if (post.value) {
@@ -76,7 +79,7 @@ watchEffect(() => {
         </header>
 
         <article class="max-w-3xl editorial-prose">
-          <template v-for="(block, idx) in post.blocks" :key="idx">
+          <template v-for="(block, idx) in postBlocks" :key="idx">
             <div v-if="block.type === 'html'" v-html="block.html" />
             <MermaidDiagram v-else-if="block.type === 'mermaid'" :code="block.code" />
           </template>

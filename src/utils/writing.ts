@@ -1,6 +1,3 @@
-import { marked } from 'marked';
-import hljs from 'highlight.js';
-
 export interface LinkedInPostMeta {
   title: string;
   url: string;
@@ -26,7 +23,6 @@ export type ContentBlock =
 
 export interface WritingPost extends WritingPostMeta {
   rawMarkdown: string;
-  blocks: ContentBlock[];
 }
 
 function parseFrontmatter(raw: string): { data: Record<string, unknown>; content: string } {
@@ -67,39 +63,6 @@ function parseFrontmatter(raw: string): { data: Record<string, unknown>; content
   return { data, content };
 }
 
-function renderMarkdownWithHighlight(md: string): string {
-  const renderer = new marked.Renderer();
-  renderer.code = ({ text, lang }) => {
-    const language = lang && hljs.getLanguage(lang) ? lang : 'plaintext';
-    const highlighted = hljs.highlight(text, { language }).value;
-    return `<pre><code class="hljs language-${language}">${highlighted}</code></pre>`;
-  };
-  return marked.parse(md, { renderer, async: false }) as string;
-}
-
-function splitMarkdownBlocks(content: string): ContentBlock[] {
-  const blocks: ContentBlock[] = [];
-  const mermaidRegex = /```mermaid\r?\n([\s\S]*?)```/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = mermaidRegex.exec(content)) !== null) {
-    const before = content.slice(lastIndex, match.index).trim();
-    if (before) {
-      blocks.push({ type: 'html', html: renderMarkdownWithHighlight(before) });
-    }
-    blocks.push({ type: 'mermaid', code: match[1].trim() });
-    lastIndex = match.index + match[0].length;
-  }
-
-  const remaining = content.slice(lastIndex).trim();
-  if (remaining) {
-    blocks.push({ type: 'html', html: renderMarkdownWithHighlight(remaining) });
-  }
-
-  return blocks;
-}
-
 const rawModules = import.meta.glob('../content/writing/*.md', {
   query: '?raw',
   import: 'default',
@@ -131,7 +94,6 @@ const parsedPosts: WritingPost[] = Object.entries(rawModules)
         : [],
       visibility: (data.visibility === 'private' ? 'private' : 'public') as 'public' | 'private',
       rawMarkdown: content,
-      blocks: splitMarkdownBlocks(content),
     };
   })
   .filter((post) => post.visibility === 'public')

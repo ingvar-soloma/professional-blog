@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue';
-import mermaid from 'mermaid';
 import { useTheme } from '@/composables/useTheme';
+
+let mermaidPromise: Promise<(typeof import('mermaid'))['default']> | null = null;
+function loadMermaid() {
+  if (!mermaidPromise) {
+    mermaidPromise = import('mermaid').then((m) => m.default);
+  }
+  return mermaidPromise;
+}
 
 const props = defineProps<{
   code: string;
@@ -16,6 +23,7 @@ async function renderDiagram() {
   if (!props.code?.trim()) return;
   try {
     renderError.value = false;
+    const mermaid = await loadMermaid();
     mermaid.initialize({
       startOnLoad: false,
       theme: isDark.value ? 'dark' : 'neutral',

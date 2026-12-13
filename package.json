@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5175",
-    "prebuild": "node scripts/generate-llms-txt.mjs",
+    "validate:cv": "node scripts/validate-cv.mjs",
+    "prebuild": "node scripts/validate-cv.mjs && node scripts/generate-llms-txt.mjs",
     "build": "vue-tsc --noEmit && vite build",
     "postbuild": "node scripts/prerender-meta.mjs",
     "preview": "vite preview --port 5175",

@@ -1,8 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import HomeView from '@/views/HomeView.vue';
-import CvView from '@/views/CvView.vue';
-import WritingListView from '@/views/WritingListView.vue';
-import WritingPostView from '@/views/WritingPostView.vue';
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, updatePageMeta } from '@/utils/seo';
 import { getAllWritingPosts } from '@/utils/writing';
 
@@ -26,7 +22,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: () => import('@/views/HomeView.vue'),
       meta: {
         title: DEFAULT_TITLE,
         description: DEFAULT_DESCRIPTION,
@@ -35,7 +31,7 @@ const router = createRouter({
     {
       path: '/cv',
       name: 'cv',
-      component: CvView,
+      component: () => import('@/views/CvView.vue'),
       meta: {
         title: 'CV — Ihor Solomianyi | Solutions Architect & Practical AI',
         description:
@@ -45,7 +41,7 @@ const router = createRouter({
     {
       path: '/writing',
       name: 'writing',
-      component: WritingListView,
+      component: () => import('@/views/WritingListView.vue'),
       meta: {
         title: 'Writing — Ihor Solomianyi',
         description:
@@ -65,7 +61,7 @@ const router = createRouter({
     {
       path: '/writing/:slug',
       name: 'writing-post',
-      component: WritingPostView,
+      component: () => import('@/views/WritingPostView.vue'),
       meta: {
         title: 'Article — Ihor Solomianyi',
         description: DEFAULT_DESCRIPTION,
