@@ -2,6 +2,7 @@
 import { computed, watchEffect } from 'vue';
 import { useRoute } from 'vue-router';
 import { findPassBySlug } from '@resort/data/passLookup';
+import PwaPromptBar from '@resort/components/PwaPromptBar.vue';
 import type { PassTheme } from '@resort/types/pass';
 
 const route = useRoute();
@@ -40,5 +41,6 @@ watchEffect(() => {
     </svg>
 
     <RouterView />
+    <PwaPromptBar />
   </div>
 </template>

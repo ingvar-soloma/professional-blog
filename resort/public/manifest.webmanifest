@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Resort Pass — Bansko Hub",
+  "short_name": "Resort Pass",
+  "description": "Digital transit pass companion with Wi-Fi, Bansko POI map, and house protocol.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EBD7",
+  "theme_color": "#23211E",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

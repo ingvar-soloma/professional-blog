@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="88" fill="#23211E" />
+  <rect x="28" y="28" width="456" height="456" rx="64" stroke="#F4EBD7" stroke-width="14" />
+  <!-- Crimson transit beacon / alpine sun -->
+  <circle cx="348" cy="148" r="42" fill="#9E3B33" />
+  <!-- Geometric Pirin / Bansko mountain peaks -->
+  <path
+    d="M84 374 L208 164 L290 296 L334 226 L428 374 Z"
+    fill="#F4EBD7"
+  />
+  <!-- Crisp shadow facet on main peak -->
+  <path
+    d="M208 164 L236 374 L290 296 Z"
+    fill="#C8B388"
+  />
+  <!-- Transit pass horizon bar -->
+  <rect x="84" y="396" width="344" height="22" rx="4" fill="#9E3B33" />
+</svg>
