@@ -8,6 +8,8 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      RESORT_DEPLOY_PATH: ${{ secrets.RESORT_DEPLOY_PATH }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -23,7 +25,18 @@ jobs:
       - name: Build Project
         run: npm run build
 
-      - name: Deploy to Server
+      - name: Build Resort
+        run: npm run build:resort
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.RESORT_FIREBASE_API_KEY || secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.RESORT_FIREBASE_AUTH_DOMAIN || secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.RESORT_FIREBASE_PROJECT_ID || secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.RESORT_FIREBASE_STORAGE_BUCKET || secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.RESORT_FIREBASE_MESSAGING_SENDER_ID || secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.RESORT_FIREBASE_APP_ID || secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.RESORT_FIREBASE_MEASUREMENT_ID || secrets.VITE_FIREBASE_MEASUREMENT_ID }}
+
+      - name: Deploy Main Site to Server
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.DEPLOY_HOST }}
@@ -31,5 +44,17 @@ jobs:
           key: ${{ secrets.DEPLOY_KEY }}
           source: "dist/*"
           target: ${{ secrets.DEPLOY_PATH }}
+          strip_components: 1
+          overwrite: true
+
+      - name: Deploy Resort to Server
+        if: env.RESORT_DEPLOY_PATH != ''
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          source: "dist-resort/*"
+          target: ${{ secrets.RESORT_DEPLOY_PATH }}
           strip_components: 1
           overwrite: true

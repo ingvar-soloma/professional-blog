@@ -11,6 +11,18 @@ import SecretProtocolPanel from '@resort/components/SecretProtocolPanel.vue';
 import AdminPassDirectory from '@resort/components/AdminPassDirectory.vue';
 import PassNotFoundView from '@resort/views/PassNotFoundView.vue';
 
+import type { PassSecret } from '@resort/types/pass';
+
+const FALLBACK_SECRET: PassSecret = {
+  allowedEmail: '',
+  location: 'BANSKO, BULGARIA',
+  wifiSsid: '',
+  wifiPass: '',
+  doorKeypad: '',
+  houseRules: [],
+  activeGames: [],
+};
+
 const route = useRoute();
 
 const pass = computed(() => findPassBySlug(String(route.params.slug || '')));
@@ -106,18 +118,21 @@ const {
         :secret="secret"
       />
 
-      <section
-        v-else-if="status === 'missing'"
-        class="tactile-card p-5 flex flex-col gap-2 text-[12px]"
-      >
-        <span class="font-semibold uppercase tracking-[0.08em]">
-          SECRET RECORD NOT PROVISIONED
-        </span>
-        <p style="color: var(--ink-muted)">
-          Clearance verified, but Firestore document
-          <code>secrets/{{ pass.slug }}</code> does not exist yet.
-        </p>
-      </section>
+      <template v-else-if="status === 'missing'">
+        <section
+          class="tactile-card px-4 py-3 flex items-center justify-between gap-2 text-[11px]"
+          style="border-color: var(--border-stone); color: var(--ink-muted)"
+        >
+          <span>
+            <strong class="uppercase tracking-[0.06em]" style="color: var(--ink)">
+              CLEARANCE VERIFIED
+            </strong>
+            — Firestore <code>secrets/{{ pass.slug }}</code> not customized yet (showing resort defaults).
+          </span>
+        </section>
+
+        <SecretProtocolPanel :secret="FALLBACK_SECRET" />
+      </template>
 
       <section
         v-else-if="status === 'error'"

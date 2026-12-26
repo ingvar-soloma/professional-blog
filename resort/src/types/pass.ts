@@ -39,6 +39,15 @@ export interface PublicPass {
   stamps: PassStamps;
 }
 
+export interface WifiNetwork {
+  id: string;
+  label: string;
+  badge: string;
+  note: string;
+  ssids: string[];
+  pass: string;
+}
+
 /**
  * Protected Firestore document stored at `secrets/{slug}`.
  * Enforced by `firestore.rules` via Firebase Google Sign-In.
@@ -49,6 +58,7 @@ export interface PassSecret {
   location: string;
   wifiSsid: string;
   wifiPass: string;
+  wifiNetworks?: WifiNetwork[];
   doorKeypad: string;
   houseRules: string[];
   activeGames: string[];

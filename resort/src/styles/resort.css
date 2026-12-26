@@ -208,3 +208,78 @@ details > summary::-webkit-details-marker {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Tactile Leaflet Map Styling */
+.leaflet-container {
+  background-color: #E8E2CE;
+  font-family: var(--font-mono);
+}
+
+.resort-poi-marker-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.resort-poi-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  border: 1.5px solid #F8F7F4;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  transition: transform 120ms ease-out;
+}
+
+.resort-poi-marker.is-hq {
+  background-color: #9E3B33;
+  color: #F8F7F4;
+}
+
+.resort-poi-marker.is-poi {
+  background-color: #23211E;
+  color: #F8F7F4;
+}
+
+.resort-poi-marker.is-active {
+  transform: scale(1.18);
+  outline: 2px solid #9E3B33;
+  outline-offset: 1px;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #F8F7F4;
+  color: #23211E;
+  border: 1px solid #23211E;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.leaflet-popup-tip {
+  background-color: #F8F7F4;
+  border: 1px solid #23211E;
+  box-shadow: none;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #23211E !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #F8F7F4 !important;
+  color: #23211E !important;
+  border-color: #CFC9BC !important;
+  border-radius: 0 !important;
+  font-family: var(--font-mono);
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #E8E2CE !important;
+}

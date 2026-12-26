@@ -107,6 +107,7 @@ export function usePassAuth(slugRef: Ref<string | null>) {
         location: data.location ?? 'UNSPECIFIED SECTOR',
         wifiSsid: data.wifiSsid ?? '',
         wifiPass: data.wifiPass ?? '',
+        wifiNetworks: Array.isArray(data.wifiNetworks) ? data.wifiNetworks : undefined,
         doorKeypad: data.doorKeypad ?? '',
         houseRules: Array.isArray(data.houseRules) ? data.houseRules : [],
         activeGames: Array.isArray(data.activeGames) ? data.activeGames : [],
