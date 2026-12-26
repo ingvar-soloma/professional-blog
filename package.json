@@ -6,13 +6,17 @@
   "scripts": {
     "dev": "vite --port 5175",
     "validate:cv": "node scripts/validate-cv.mjs",
-    "prebuild": "node scripts/validate-cv.mjs && node scripts/generate-llms-txt.mjs",
+    "prebuild": "node scripts/validate-cv.mjs && node scripts/generate-cv-md.mjs && node scripts/generate-llms-txt.mjs",
     "build": "vue-tsc --noEmit && vite build",
     "postbuild": "node scripts/prerender-meta.mjs",
     "preview": "vite preview --port 5175",
-    "generate:llms": "node scripts/generate-llms-txt.mjs"
+    "generate:llms": "node scripts/generate-llms-txt.mjs",
+    "dev:resort": "vite --config resort/vite.config.ts --port 5176",
+    "build:resort": "vue-tsc -p resort/tsconfig.json --noEmit && vite build --config resort/vite.config.ts",
+    "preview:resort": "vite preview --config resort/vite.config.ts --port 5176"
   },
   "dependencies": {
+    "firebase": "^13.5.1",
     "highlight.js": "^11.11.1",
     "lucide-vue-next": "^0.511.0",
     "marked": "^15.0.12",

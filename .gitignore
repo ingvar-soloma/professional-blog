@@ -1,7 +1,10 @@
 node_modules/
 dist/
+dist-resort/
+.firebase/
 .env
 .env.*
+!.env.example
 secrets/
 *.local
 *.log

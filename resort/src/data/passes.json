@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "root",
+    "aliases": ["134269"],
+    "theme": "architect",
+    "cardIndex": "00",
+    "fullName": "INGVAR SOLOMA",
+    "passNo": "PASS-2026-13-42-69",
+    "serialNo": "134269-A",
+    "dates": "FOUNDER • EST. 2026",
+    "access": "ALL ZONES • MASTER KEY • ADMIN",
+    "hub": "RESORT.INGVARSOLOMA.DEV",
+    "frontTitle": "RESORT PASS • ROOT ACCESS",
+    "frontSubtitle": "SYSTEM ADMINISTRATION • FOUNDER",
+    "frontFooter": "CUSTOM / MASTER PASS • RESORT.INGVARSOLOMA.DEV",
+    "backProtocol": "NO. 2026-ARCH",
+    "backTerms": "ROOT PRIVILEGES • ZERO LATENCY • UNLIMITED",
+    "backIssuedBy": "CHIEF ARCHITECT",
+    "backLegal": "THIS CARD REMAINS THE INTELLECTUAL PROPERTY OF THE ARCHITECT. NON-TRANSFERABLE.",
+    "stamps": {
+      "validPass": {
+        "text": "VALID PASS • APPROVED •",
+        "centerTop": "VERIFIED",
+        "centerBottom": "2026-ID"
+      },
+      "resortAuthority": {
+        "text": "RESORT AUTHORITY • OFFICIAL PASS •",
+        "centerTop": "OFFICIAL",
+        "centerBottom": "PASS"
+      },
+      "authorizedRect": "MASTER PASS • SYSTEM OWNER • UNLIMITED"
+    }
+  },
+  {
+    "slug": "2536",
+    "theme": "guest",
+    "cardIndex": "01",
+    "fullName": "YULIANNA",
+    "passNo": "PASS-2026-2536",
+    "serialNo": "2536-Y",
+    "dates": "26.12.2026",
+    "access": "CORE • LOUNGE • AFTER HOURS",
+    "hub": "RESORT.INGVARSOLOMA.DEV",
+    "frontTitle": "RESORT PASS • GUEST ACCESS",
+    "frontSubtitle": "OFFICIAL TRANSIT DIVISION • VIP VISITOR",
+    "frontFooter": "CUSTOM / GUEST PASS • RESORT.INGVARSOLOMA.DEV",
+    "backProtocol": "NO. 2026-ARCH",
+    "backTerms": "NO QUEUES • NO EXCUSES • SI A TOCH",
+    "backIssuedBy": "CHIEF ARCHITECT",
+    "backLegal": "BY USING THIS PASS, YOU CONFIRM: SI A TOCH. NON-TRANSFERABLE.",
+    "stamps": {
+      "validPass": {
+        "text": "VALID PASS • APPROVED •",
+        "centerTop": "VERIFIED",
+        "centerBottom": "2026-ID"
+      },
+      "resortAuthority": {
+        "text": "RESORT AUTHORITY • OFFICIAL PASS •",
+        "centerTop": "OFFICIAL",
+        "centerBottom": "PASS"
+      },
+      "authorizedRect": "AUTHORIZED • SI A TOCH • GUEST ACCESS"
+    }
+  },
+  {
+    "slug": "0808",
+    "theme": "guest",
+    "cardIndex": "02",
+    "fullName": "ANASTASIIA BEREZ",
+    "passNo": "PASS-2026-0808",
+    "serialNo": "0808-A",
+    "dates": "26.12.2026",
+    "access": "CORE • LOUNGE • AFTER HOURS",
+    "hub": "RESORT.INGVARSOLOMA.DEV",
+    "frontTitle": "RESORT PASS • GUEST ACCESS",
+    "frontSubtitle": "OFFICIAL TRANSIT DIVISION • VIP VISITOR",
+    "frontFooter": "CUSTOM / GUEST PASS • RESORT.INGVARSOLOMA.DEV",
+    "backProtocol": "NO. 2026-ARCH",
+    "backTerms": "NO QUEUES • NO EXCUSES • SI A TOCH",
+    "backIssuedBy": "CHIEF ARCHITECT",
+    "backLegal": "BY USING THIS PASS, YOU CONFIRM: SI A TOCH. NON-TRANSFERABLE.",
+    "stamps": {
+      "validPass": {
+        "text": "VALID PASS • APPROVED •",
+        "centerTop": "VERIFIED",
+        "centerBottom": "2026-ID"
+      },
+      "resortAuthority": {
+        "text": "RESORT AUTHORITY • OFFICIAL PASS •",
+        "centerTop": "OFFICIAL",
+        "centerBottom": "PASS"
+      },
+      "authorizedRect": "AUTHORIZED • SI A TOCH • GUEST ACCESS"
+    }
+  },
+  {
+    "slug": "0315",
+    "theme": "guest",
+    "cardIndex": "03",
+    "fullName": "SWEETIE LANA",
+    "passNo": "PASS-2026-0315",
+    "serialNo": "0315-SL",
+    "dates": "25.12.2026",
+    "access": "SOFIA HUB • MALTA • ALL ZONES",
+    "hub": "RESORT.INGVARSOLOMA.DEV",
+    "frontTitle": "RESORT PASS • TRUSTED NODE",
+    "frontSubtitle": "KHARKIV–SOFIA DIVISION • VIP HOST",
+    "frontFooter": "CUSTOM / HOST PASS • RESORT.INGVARSOLOMA.DEV",
+    "backProtocol": "NO. 2026-MLA",
+    "backTerms": "SOFIA SAFEHOUSE • MALTA VETTED • NO QUEUES",
+    "backIssuedBy": "CHIEF ARCHITECT",
+    "backLegal": "ISSUED TO SWEETIE LANA FOR HOSPITALITY & CO-OP TRAVEL. NON-TRANSFERABLE.",
+    "stamps": {
+      "validPass": {
+        "text": "VALID PASS • APPROVED •",
+        "centerTop": "VERIFIED",
+        "centerBottom": "2026-ID"
+      },
+      "resortAuthority": {
+        "text": "SOFIA HUB • OFFICIAL HOST •",
+        "centerTop": "OFFICIAL",
+        "centerBottom": "PASS"
+      },
+      "authorizedRect": "AUTHORIZED • SWEETIE LANA • HOST ACCESS"
+    }
+  },
+  {
+    "slug": "1024",
+    "theme": "guest",
+    "cardIndex": "04",
+    "fullName": "ARTEM",
+    "passNo": "PASS-2026-1024",
+    "serialNo": "1024-AR",
+    "dates": "25.12.2026",
+    "access": "SOFIA HUB • SAFEHOUSE • ALL ZONES",
+    "hub": "RESORT.INGVARSOLOMA.DEV",
+    "frontTitle": "RESORT PASS • TRUSTED NODE",
+    "frontSubtitle": "KHARKIV–SOFIA DIVISION • VIP HOST",
+    "frontFooter": "CUSTOM / HOST PASS • RESORT.INGVARSOLOMA.DEV",
+    "backProtocol": "NO. 2026-SOF",
+    "backTerms": "SOFIA SAFEHOUSE • ALUMNI TIER • NO QUEUES",
+    "backIssuedBy": "CHIEF ARCHITECT",
+    "backLegal": "ISSUED FOR SOFIA HOSPITALITY & LONG-TERM CO-OP. NON-TRANSFERABLE.",
+    "stamps": {
+      "validPass": {
+        "text": "VALID PASS • APPROVED •",
+        "centerTop": "VERIFIED",
+        "centerBottom": "2026-ID"
+      },
+      "resortAuthority": {
+        "text": "SOFIA HUB • OFFICIAL HOST •",
+        "centerTop": "OFFICIAL",
+        "centerBottom": "PASS"
+      },
+      "authorizedRect": "AUTHORIZED • SOFIA HUB • HOST ACCESS"
+    }
+  }
+]

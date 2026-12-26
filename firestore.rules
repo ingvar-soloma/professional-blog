@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Admin Google account (Spark Free plan)
+    // Deploy rules via Firebase Console -> Firestore -> Rules or:
+    //   npx firebase-tools deploy --only firestore:rules
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == "ingvar.soloma@gmail.com";
+    }
+
+    // Protected pass secrets: readable only by the assigned Google email or Admin.
+    match /secrets/{slug} {
+      allow read: if request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          isAdmin()
+          || (
+            resource != null
+            && resource.data.blocked != true
+            && request.auth.token.email == resource.data.allowedEmail
+          )
+        );
+      allow write: if isAdmin();
+    }
+
+    // Login attempts / access requests logged when an unauthorized user signs in.
+    // Document ID format: "{slug}_{uid}"
+    match /access_requests/{reqId} {
+      allow read: if isAdmin()
+        || (request.auth != null && resource != null && resource.data.uid == request.auth.uid);
+
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == "pending";
+
+      allow update: if isAdmin()
+        || (
+          request.auth != null
+          && request.auth.token.email_verified == true
+          && resource != null
+          && resource.data.uid == request.auth.uid
+          && resource.data.status != "blocked"
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.status == "pending"
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // Deny all other reads and writes by default (fail-closed).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
