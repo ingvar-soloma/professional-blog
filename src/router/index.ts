@@ -59,6 +59,15 @@ const router = createRouter({
       redirect: { path: '/writing', query: { from: 'legacy-blog' } },
     },
     {
+      path: '/work/:id',
+      name: 'blueprint',
+      component: () => import('@/views/BlueprintView.vue'),
+      meta: {
+        title: 'Architecture Blueprint — Ihor Solomianyi',
+        description: DEFAULT_DESCRIPTION,
+      },
+    },
+    {
       path: '/writing/:slug',
       name: 'writing-post',
       component: () => import('@/views/WritingPostView.vue'),
@@ -74,7 +83,7 @@ const router = createRouter({
 });
 
 router.afterEach((to) => {
-  if (to.name === 'writing-post') {
+  if (to.name === 'writing-post' || to.name === 'blueprint') {
     return;
   }
   updatePageMeta({

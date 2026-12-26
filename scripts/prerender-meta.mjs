@@ -317,6 +317,7 @@ function main() {
 
   let sameAs = [];
   let cvUpdatedAt = new Date().toISOString().slice(0, 10);
+  let blueprints = [];
   const cvPath = path.join(rootDir, 'public', 'cv.json');
   if (fs.existsSync(cvPath)) {
     try {
@@ -324,6 +325,9 @@ function main() {
       sameAs = [cv?.header?.linkedin, cv?.header?.github].filter(Boolean);
       if (cv?.updatedAt) {
         cvUpdatedAt = String(cv.updatedAt).slice(0, 10);
+      }
+      if (Array.isArray(cv?.blueprints)) {
+        blueprints = cv.blueprints;
       }
     } catch {
       // ignore malformed cv.json here; prebuild validator handles it
@@ -438,8 +442,39 @@ function main() {
     );
   }
 
+  // 4b. Architecture Blueprints (/work/<id>/index.html + /og/work-<id>.png)
+  for (const bp of blueprints) {
+    if (!bp?.id) continue;
+    const ogFilename = `work-${bp.id}.png`;
+    const bpSvg = renderOgSvg({
+      eyebrow: bp.domainLabel || 'ARCHITECTURE BLUEPRINT',
+      title: bp.title,
+      subtitle: bp.summary,
+      tags: Array.isArray(bp.stack) ? bp.stack : [],
+      footerRight: `ingvarsoloma.dev/work/${bp.id}`,
+    });
+    writeOgPng(path.join(ogDir, ogFilename), bpSvg);
+
+    const bpHtmlPath = path.join(distDir, 'work', bp.id, 'index.html');
+    fs.mkdirSync(path.dirname(bpHtmlPath), { recursive: true });
+    fs.writeFileSync(
+      bpHtmlPath,
+      injectMetaIntoHtml(templateHtml, {
+        title: `${bp.title} — Architecture Blueprint`,
+        description: bp.summary || DEFAULT_DESCRIPTION,
+        url: `${SITE_URL}/work/${bp.id}`,
+        type: 'article',
+        imageUrl: `${SITE_URL}/og/${ogFilename}`,
+        publishedTime: cvUpdatedAt,
+        tags: Array.isArray(bp.stack) ? bp.stack : [],
+        sameAs,
+      }),
+      'utf8'
+    );
+  }
+
   console.log(
-    `Prerendered meta & OG images for ${staticRoutes.length} static routes and ${posts.length} writing posts.`
+    `Prerendered meta & OG images for ${staticRoutes.length} static routes, ${blueprints.length} blueprints, and ${posts.length} writing posts.`
   );
 
   // 5. Legacy /blog index redirect (/blog -> /writing?from=legacy-blog)
@@ -468,8 +503,16 @@ function main() {
   const sitemapEntries = [
     { loc: `${SITE_URL}/`, lastmod: cvUpdatedAt, priority: '1.0' },
     { loc: `${SITE_URL}/cv`, lastmod: cvUpdatedAt, priority: '0.9' },
+    { loc: `${SITE_URL}/cv.md`, lastmod: cvUpdatedAt, priority: '0.6' },
     { loc: `${SITE_URL}/writing`, lastmod: posts[0]?.date || cvUpdatedAt, priority: '0.9' },
     { loc: `${SITE_URL}/llms.txt`, lastmod: cvUpdatedAt, priority: '0.5' },
+    ...blueprints
+      .filter((bp) => bp?.id)
+      .map((bp) => ({
+        loc: `${SITE_URL}/work/${bp.id}`,
+        lastmod: cvUpdatedAt,
+        priority: '0.8',
+      })),
     ...posts.map((post) => ({
       loc: `${SITE_URL}/writing/${post.slug}`,
       lastmod: post.date || cvUpdatedAt,

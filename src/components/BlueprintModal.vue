@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue';
-import { X } from 'lucide-vue-next';
+import { RouterLink } from 'vue-router';
+import { ArrowUpRight, X } from 'lucide-vue-next';
 import type { ArchitectureBlueprint } from '@/types/cv';
 import MermaidDiagram from './MermaidDiagram.vue';
 
@@ -90,13 +91,23 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown));
           </div>
         </div>
 
-        <div class="pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant">
-          <span class="font-mono text-mono-sm uppercase text-on-surface-variant dark:text-dark-on-surface-variant block mb-gutter-xs">
-            STACK
-          </span>
-          <p class="font-mono text-mono-md text-on-surface-variant dark:text-dark-on-surface-variant">
-            {{ blueprint.stack.join(' · ') }}
-          </p>
+        <div class="pt-gutter-sm border-t border-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant dark:text-dark-on-surface-variant block mb-gutter-xs">
+              STACK
+            </span>
+            <p class="font-mono text-mono-md text-on-surface-variant dark:text-dark-on-surface-variant">
+              {{ blueprint.stack.join(' · ') }}
+            </p>
+          </div>
+          <RouterLink
+            :to="`/work/${blueprint.id}`"
+            class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant dark:border-dark-outline-variant bg-surface dark:bg-dark-surface font-mono text-mono-sm uppercase text-primary dark:text-dark-primary hover:border-primary dark:hover:border-dark-primary transition-colors"
+            @click="$emit('close')"
+          >
+            Full Case Study
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </RouterLink>
         </div>
       </div>
     </div>

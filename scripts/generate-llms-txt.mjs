@@ -65,6 +65,7 @@ const lines = [
   '',
   '## Canonical Endpoints',
   `- Web Resume: https://${cv.header.blog}/cv`,
+  `- Markdown Resume (ATS/LLM): https://${cv.header.blog}/cv.md`,
   `- Canonical JSON Resume: https://${cv.header.blog}/cv.json`,
   `- Writing Index: https://${cv.header.blog}/writing`,
   '',
@@ -78,7 +79,7 @@ const lines = [
   '',
   '## Selected Architecture Blueprints',
   ...cv.blueprints.map(
-    (bp) => `- **${bp.title}** (${bp.stack.join(', ')}): ${bp.summary}`
+    (bp) => `- [${bp.title}](https://${cv.header.blog}/work/${bp.id}) (${bp.stack.join(', ')}): ${bp.summary}`
   ),
   '',
   '## Experience',
