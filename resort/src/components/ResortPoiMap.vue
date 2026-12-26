@@ -26,7 +26,7 @@ const copiedKey = ref<string | null>(null);
 const isFullscreen = ref(false);
 
 let mapInstance: L.Map | null = null;
-let tileLayerInstance: L.TileLayer | null = null;
+let resizeObserver: ResizeObserver | null = null;
 const markersMap = new Map<string, L.Marker>();
 let resetTimer: number | undefined;
 
@@ -136,7 +136,6 @@ async function setFullscreen(next: boolean) {
     }
     const refresh = () => {
       mapInstance?.invalidateSize({ animate: false, pan: false });
-      tileLayerInstance?.redraw();
     };
     requestAnimationFrame(() => {
       refresh();
@@ -169,7 +168,7 @@ onMounted(() => {
     scrollWheelZoom: false,
   });
 
-  tileLayerInstance = L.tileLayer(
+  L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
     {
       attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap contributors',
@@ -202,18 +201,27 @@ onMounted(() => {
   }
 
   fitAllPins();
+
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(() => {
+      mapInstance?.invalidateSize({ animate: false, pan: false });
+    });
+    resizeObserver.observe(mapContainer.value);
+  }
+
   window.addEventListener('keydown', handleKeydown);
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
+  resizeObserver?.disconnect();
+  resizeObserver = null;
   if (typeof document !== 'undefined') {
     document.body.style.overflow = '';
   }
   if (resetTimer) window.clearTimeout(resetTimer);
   mapInstance?.remove();
   mapInstance = null;
-  tileLayerInstance = null;
   markersMap.clear();
 });
 </script>
@@ -298,7 +306,7 @@ onUnmounted(() => {
     <div
       :class="
         isFullscreen
-          ? 'fixed inset-0 z-[1000] flex flex-col'
+          ? 'fixed inset-0 z-[1000] flex flex-col overscroll-contain'
           : 'relative'
       "
       :style="{
@@ -335,12 +343,13 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="relative flex-1 min-h-0">
+      <div :class="isFullscreen ? 'relative flex-1 min-h-0' : 'relative h-[280px]'">
+        <!-- Keep static class only: dynamic :class would overwrite Leaflet's .leaflet-container classes -->
         <div
           ref="mapContainer"
           role="region"
           aria-label="Interactive map of resort and nearby points of interest in Bansko"
-          :class="isFullscreen ? 'w-full h-full z-0' : 'w-full h-[280px] z-0'"
+          class="absolute inset-0 z-0"
         />
 
         <div
